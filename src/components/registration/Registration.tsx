@@ -6,7 +6,8 @@ import { useContext, useEffect, useState } from 'react';
 import { getUrlParameter } from '../../utils/getUrlParameter';
 import { WelcomeScreen } from './WelcomeScreen';
 import { DeadDirectLink } from './DeadDirectLink';
-import { InformalContext } from '../../globalState';
+import { DirectLinkAbsence } from './DirectLinkAbsence';
+import { ConsultantDataInterface, InformalContext } from '../../globalState';
 import { RegistrationForm } from './RegistrationForm';
 import '../../resources/styles/styles';
 import { StageLayout } from '../stageLayout/StageLayout';
@@ -14,6 +15,12 @@ import useIsFirstVisit from '../../utils/useIsFirstVisit';
 import { useTranslation } from 'react-i18next';
 import { GlobalComponentContext } from '../../globalState/provider/GlobalComponentContext';
 import { UrlParamsContext } from '../../globalState/provider/UrlParamsProvider';
+
+// If all consultant agencies are informal then use informal
+const isInformalConsultant = (consultant: ConsultantDataInterface) =>
+	consultant.agencies.every(
+		(agency) => !agency.consultingTypeRel.languageFormal
+	);
 
 interface RegistrationProps {
 	handleUnmatchConsultingType: Function;
@@ -61,8 +68,31 @@ export const Registration = ({
 	const { agency, consultingType, consultant, loaded, deadDirectLink } =
 		useContext(UrlParamsContext);
 
+	// the visitor chose to contact the absent consultant of the direct link anyway
+	const [absenceConfirmed, setAbsenceConfirmed] = useState(false);
+
+	const showDirectLinkAbsence =
+		loaded &&
+		!deadDirectLink &&
+		!!consultantId &&
+		!!consultant?.absent &&
+		!absenceConfirmed;
+
+	const handleContinueDespiteAbsence = () => {
+		setAbsenceConfirmed(true);
+		window.scrollTo({ top: 0 });
+	};
+
 	useEffect(() => {
 		if (!loaded || deadDirectLink) {
+			return;
+		}
+
+		// if the consultant of the direct link (cid) is absent, inform the visitor
+		// first - before the redirect override and the registration form. This effect
+		// re-runs once the visitor chose to continue anyway (absenceConfirmed).
+		if (consultantId && consultant?.absent && !absenceConfirmed) {
+			setInformal(isInformalConsultant(consultant));
 			return;
 		}
 
@@ -95,11 +125,7 @@ export const Registration = ({
 					);
 				}
 
-				// If all consultant agencies are informal then use informal
-				const isInformal = consultant.agencies.every(
-					(agency) => !agency.consultingTypeRel.languageFormal
-				);
-				setInformal(isInformal);
+				setInformal(isInformalConsultant(consultant));
 
 				// If consultant has only one consulting type set document title
 				const hasUniqueConsultingType =
@@ -168,7 +194,8 @@ export const Registration = ({
 		consultingTypeSlug,
 		translate,
 		setInformal,
-		deadDirectLink
+		deadDirectLink,
+		absenceConfirmed
 	]);
 
 	const isFirstVisit = useIsFirstVisit();
@@ -182,6 +209,22 @@ export const Registration = ({
 				loginParams={loginParams}
 			>
 				<DeadDirectLink />
+			</StageLayout>
+		);
+	}
+
+	if (showDirectLinkAbsence) {
+		return (
+			<StageLayout
+				showLegalLinks={true}
+				showLoginLink={false}
+				stage={<Stage hasAnimation={isFirstVisit} isReady={true} />}
+				loginParams={loginParams}
+			>
+				<DirectLinkAbsence
+					absenceMessage={consultant.absenceMessage}
+					onContinue={handleContinueDespiteAbsence}
+				/>
 			</StageLayout>
 		);
 	}
