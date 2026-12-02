@@ -159,6 +159,64 @@ describe('registration', () => {
 		});
 	});
 
+	describe('consultant direct link absence', () => {
+		const consultantId = '8a81117b-d875-4ba4-8696-d62c3a2dae91';
+
+		const givenConsultant = (overrides = {}) => {
+			cy.intercept(
+				'GET',
+				`${endpoints.agencyConsultants}/${consultantId}`,
+				{
+					consultantId,
+					agencies: [agencies[0]],
+					...overrides
+				}
+			).as('consultant');
+		};
+
+		it('should show the absence notification before the registration when the consultant is absent', () => {
+			givenConsultant({ absent: true, absenceMessage: 'Bin nicht da' });
+			cy.visit(`/registration?cid=${consultantId}`);
+			cy.wait('@consultant');
+
+			cy.get('.registrationDirectLinkAbsence').should('exist');
+			cy.contains('Benachrichtigung über Abwesenheit').should('exist');
+			cy.get('[data-cy=direct-link-absence-message]').should(
+				'have.text',
+				'Bin nicht da'
+			);
+			cy.get('[data-cy=direct-link-absence-find-other]').should('exist');
+			cy.get('.registrationWelcome').should('not.exist');
+
+			cy.get('[data-cy=direct-link-absence-continue]').click();
+
+			cy.get('.registrationDirectLinkAbsence').should('not.exist');
+			cy.get('.registrationWelcome').should('exist');
+		});
+
+		it('should not show the absence notification when the consultant is not absent', () => {
+			givenConsultant({ absent: false });
+			cy.visit(`/registration?cid=${consultantId}`);
+			cy.wait('@consultant');
+
+			cy.get('.registrationWelcome').should('exist');
+			cy.get('.registrationDirectLinkAbsence').should('not.exist');
+		});
+
+		it('should show the absence notification before the redirect override', () => {
+			givenConsultant({
+				absent: true,
+				absenceMessage: 'Bin nicht da',
+				registrationUrl: 'https://www.caritas.de/redirect-target'
+			});
+			cy.visit(`/registration?cid=${consultantId}`);
+			cy.wait('@consultant');
+
+			cy.get('.registrationDirectLinkAbsence').should('exist');
+			cy.location('pathname').should('eq', '/registration');
+		});
+	});
+
 	// ToDo: More specific tests for the following cases and with check of autoselection of the registration form and automatic validation of the form:
 	// - registration with consultant with single consultingType and single agency
 	// - registration with consultant with single consultingType and single agency and other preselections (aid, postcode, consultingType)
