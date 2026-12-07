@@ -13,7 +13,7 @@ export const de = {
 			'headline': 'Willkommen zurück!',
 			'activation': {
 				headline: 'Abwesenheitsnotiz aktivieren',
-				copy: '<ul><li>Ratsuchende aus Ihren laufenden Beratungen sehen diese Abwesenheitsnachricht und können Ihnen trotzdem weiterhin schreiben.</li><li><strong>Beachten Sie:</strong> Erstanfragen an Ihre Beratungsstelle sind immer noch möglich, auch wenn alle Ihre Kolleg*innen und Sie die Abwesenheitsnotiz einschalten. Falls Sie wünschen, dass keine Erstanfragen mehr an Ihre Beratungsstelle gesendet werden können, wenden Sie sich für eine temporäre Deaktivierung an Ihre*n Service-Admin.</li></ul>',
+				copy: '<ul><li>Ihre Abwesenheitsnotiz wird sowohl Ratsuchenden aus Ihren laufenden Beratungen angezeigt, als auch Ratsuchenden, die sich über Ihren persönlichen Direktlink oder QR-Code an Sie wenden möchten. Diese Personen können Ihnen trotzdem weiterhin schreiben.</li><li><strong>Beachten Sie:</strong> Erstanfragen an Ihre Beratungsstelle sind immer noch möglich, auch wenn alle Ihre Kolleg*innen und Sie die Abwesenheitsnotiz einschalten. Falls Sie wünschen, dass keine Erstanfragen mehr an Ihre Beratungsstelle gesendet werden können, wenden Sie sich für eine temporäre Deaktivierung an Ihre*n Service-Admin.</li></ul>',
 				confirmLabel: 'Aktivieren',
 				cancelLabel: 'Abbrechen'
 			}
@@ -1314,7 +1314,11 @@ export const de = {
 					invalid:
 						'Bitte geben Sie einen gültigen https-Link auf der Domain caritas-onlineberatung.de ein.',
 					save: 'Speichern',
-					delete: 'Entfernen'
+					delete: 'Entfernen',
+					error: {
+						title: 'Es ist ein Fehler aufgetreten',
+						text: 'Der Direktlink konnte nicht gespeichert bzw. entfernt werden. Bitte versuchen Sie es erneut.'
+					}
 				}
 			},
 			register: {
@@ -1701,6 +1705,13 @@ export const de = {
 			description:
 				'Der von Ihnen aufgerufene Direktlink ist leider nicht mehr erreichbar. Bitte registrieren Sie sich mit Ihrem Anliegen bei einer unserer aktiven Online-Beratungsstellen, um mit deren Beratenden in Kontakt zu treten.',
 			buttonLabel: 'Zur Registrierung'
+		},
+		'directLinkAbsence': {
+			headline: 'Benachrichtigung über Abwesenheit',
+			description:
+				'Sie können entweder trotzdem eine Nachricht an diese Person schreiben oder eine andere beratende Person für Ihren Fall finden.',
+			continueButtonLabel: 'Trotzdem dieser Person schreiben',
+			findOtherButtonLabel: 'Jemand anderes finden'
 		},
 		'error': {
 			required_field_missing: {

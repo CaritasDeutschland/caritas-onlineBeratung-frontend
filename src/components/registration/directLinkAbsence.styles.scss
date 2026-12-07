@@ -1,0 +1,27 @@
+.registrationDirectLinkAbsence {
+	max-width: 500px;
+
+	h2 {
+		margin: 0 0 $grid-base-two;
+	}
+
+	&__message {
+		margin: 0 0 $grid-base-two;
+		padding: $grid-base-two;
+		border-left: 4px solid $tertiary;
+		background-color: $background-light;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.text {
+		margin: 0 0 $grid-base-two;
+	}
+
+	&__buttons {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: $grid-base-two;
+	}
+}

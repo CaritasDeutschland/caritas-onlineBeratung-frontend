@@ -1324,7 +1324,11 @@ export const en = {
 					invalid:
 						'Please enter a valid https link on the domain caritas-onlineberatung.de.',
 					save: 'Save',
-					delete: 'Remove'
+					delete: 'Remove',
+					error: {
+						title: 'An error occurred',
+						text: 'The direct link could not be saved or removed. Please try again.'
+					}
 				}
 			},
 			register: {
@@ -1592,6 +1596,13 @@ export const en = {
 			description:
 				'Unfortunately, the direct link you opened is no longer available. Please register your concern with one of our active online counseling centers to get in touch with their counselors.',
 			buttonLabel: 'To registration'
+		},
+		'directLinkAbsence': {
+			headline: 'Absence notification',
+			description:
+				'You can either write a message to this person anyway or find another counselor for your case.',
+			continueButtonLabel: 'Write to this person anyway',
+			findOtherButtonLabel: 'Find someone else'
 		},
 		'error': {
 			required_field_missing: {

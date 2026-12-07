@@ -3,7 +3,10 @@ export const deInformal = {
 		'overlay': {
 			'copy': 'Deine Abwesenheitsnachricht ist momentan aktiviert. <br> Möchtest Du diese deaktivieren?',
 			'changeSuccess.headline':
-				'Der Status Deiner Abwesenheitsnachricht wurde erfolgreich aktualisiert.'
+				'Der Status Deiner Abwesenheitsnachricht wurde erfolgreich aktualisiert.',
+			'activation': {
+				copy: '<ul><li>Deine Abwesenheitsnotiz wird sowohl Ratsuchenden aus deinen laufenden Beratungen angezeigt, als auch Ratsuchenden, die sich über deinen persönlichen Direktlink oder QR-Code an dich wenden möchten. Diese Personen können dir trotzdem weiterhin schreiben.</li><li><strong>Beachte:</strong> Erstanfragen an deine Beratungsstelle sind immer noch möglich, auch wenn alle anderen Beratenden und du die Abwesenheitsnotiz einschalten. Falls du wünscht, dass keine Erstanfragen mehr an deine Beratungsstelle gesendet werden können, wende dich für eine temporäre Deaktivierung an deine*n Service-Admin.</li></ul>'
+			}
 		},
 		'input.infoText':
 			'Ratsuchende sehen diese Abwesenheitsnachricht, können Dir aber weiterhin schreiben.'
@@ -340,7 +343,7 @@ export const deInformal = {
 				}
 			},
 			info: {
-				public: 'Mit dem Anzeigenamen erscheinst Du bei den Ratsuchenden.'
+				public: 'Mit diesem Anzeigenamen erscheinst du bei den Ratsuchenden. Anzeigenamen werden bei der Konto-Anlage von euch vergeben. Wenn ihr Änderungen an euren Anzeigenamen vornehmt, wählt bitte innerhalb eurer Beratungsstelle ein einheitliches Format.'
 			},
 			displayNameOverlay: {
 				copy: 'Ratsuchende erhalten keine automatisierte Systemnachricht darüber, dass du dein Pseudonym geändert hast. Bitte informiere deine aktuellen Ratsuchenden, dass nur ein Pseudonym-Wechsel stattgefunden hat, du aber immer noch die gleiche beratende Person bist!'
@@ -441,6 +444,10 @@ export const deInformal = {
 		'deadDirectLink': {
 			description:
 				'Der von Dir aufgerufene Direktlink ist leider nicht mehr erreichbar. Bitte registriere Dich mit Deinem Anliegen bei einer unserer aktiven Online-Beratungsstellen, um mit deren Beratenden in Kontakt zu treten.'
+		},
+		'directLinkAbsence': {
+			description:
+				'Du kannst entweder trotzdem eine Nachricht an diese Person schreiben oder eine andere beratende Person für deinen Fall finden.'
 		},
 		'user': {
 			infoText:
